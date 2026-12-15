@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Homebrew パッケージのインストール (packages.yaml 変更時に再実行)
+set -euo pipefail
+
+for brew in /home/linuxbrew/.linuxbrew/bin/brew /opt/homebrew/bin/brew; do
+  if [[ -x "$brew" ]]; then
+    eval "$("$brew" shellenv)"
+    break
+  fi
+done
+
+# サードパーティ tap のフォーミュラは信頼設定をしないと Homebrew が読み込まない
+# (`tap名/リポジトリ名/フォーミュラ名` 形式のもののみ、個別に信頼する)
+{{- range .packages.brew }}
+{{- if contains "/" . }}
+brew tap {{ . | dir | quote }}
+brew trust --formula {{ . | quote }}
+{{- end }}
+{{- end }}
+
+brew bundle --file=- <<'BREWFILE'
+{{- range .packages.brew }}
+brew {{ . | quote }}
+{{- end }}
+BREWFILE

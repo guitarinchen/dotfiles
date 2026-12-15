@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# rustup (cargo) のインストール (未インストール時のみ)
+set -euo pipefail
+
+if [[ -x "$HOME/.cargo/bin/rustup" ]] || command -v rustup >/dev/null 2>&1; then
+  exit 0
+fi
+
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path

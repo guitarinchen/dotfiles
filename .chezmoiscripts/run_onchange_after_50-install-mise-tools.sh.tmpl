@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# mise 管理ツールのインストール (config.toml 変更時に再実行)
+# config.toml hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+
+export PATH="$HOME/.local/bin:$PATH"
+
+if ! command -v mise >/dev/null 2>&1; then
+  echo "mise が見つかりません。先に mise をインストールしてください" >&2
+  exit 1
+fi
+
+mise install --yes

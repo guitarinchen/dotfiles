@@ -1,0 +1,35 @@
+# 初期設定で自動インストールするパッケージ一覧
+# (docker / google-chrome / session-manager-plugin / php は apt リポジトリの追加が必要なため対象外)
+# 他に mise で管理できるものは dot_config/mise/config.toml 側で管理する
+packages:
+  apt:
+    - build-essential
+    - ca-certificates
+    - curl
+    - dbus-user-session
+    - git
+    - gnome-keyring
+    - jq
+    - libsecret-1-dev
+    - libssl-dev
+    - pkg-config
+    - traceroute
+    - unzip
+    - zip
+    - zlib1g-dev
+  brew:
+    - d-kuro/tap/gwq
+    - gcc
+    - gh
+    - git
+    - git-flow-next
+    - git-interactive-rebase-tool
+    - git-secrets
+    - graphviz
+    - rtk
+    - silicon
+    - tig
+    - tlrc
+    - tokei
+    - tree
+    - zsh

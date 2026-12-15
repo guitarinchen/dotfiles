@@ -1,0 +1,22 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+# デフォルトシェルを zsh に変更する
+set -euo pipefail
+
+for brew in /home/linuxbrew/.linuxbrew/bin/brew /opt/homebrew/bin/brew; do
+  if [[ -x "$brew" ]]; then
+    eval "$("$brew" shellenv)"
+    break
+  fi
+done
+
+zsh_path="$(command -v zsh)"
+
+if [[ "$(getent passwd "$USER" | cut -d: -f7)" == "$zsh_path" ]]; then
+  exit 0
+fi
+
+grep -qxF "$zsh_path" /etc/shells || echo "$zsh_path" | sudo tee -a /etc/shells >/dev/null
+# sudo 経由にすることでパスワード入力を省く
+sudo chsh -s "$zsh_path" "$USER"
+{{- end }}

@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+# Docker Engine のインストール (未インストール時のみ)
+set -euo pipefail
+
+if ! command -v docker >/dev/null 2>&1; then
+  tmp_dir="$(mktemp -d)"
+  trap 'rm -rf "$tmp_dir"' EXIT
+  curl -fsSL https://get.docker.com -o "$tmp_dir/get-docker.sh"
+  sudo sh "$tmp_dir/get-docker.sh"
+fi
+
+# sudo なしで docker を実行できるようにする (反映には再ログイン / WSL の再起動が必要)
+# `getent group docker` が `docker:x:999:<username>` となっていれば OK
+if ! id -nG "$USER" | tr ' ' '\n' | grep -qx docker; then
+  sudo usermod -aG docker "$USER"
+fi
+{{- end }}

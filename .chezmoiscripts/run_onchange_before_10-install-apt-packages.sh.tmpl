@@ -1,0 +1,12 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+# apt パッケージのインストール (packages.yaml 変更時に再実行)
+set -euo pipefail
+
+sudo apt-get update
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+{{- range .packages.apt }}
+  {{ . | quote }} \
+{{- end }}
+  --no-install-recommends
+{{- end }}
