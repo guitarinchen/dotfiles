@@ -1,0 +1,120 @@
+autoload -Uz colors && colors
+
+command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh)"
+
+export HISTFILE=~/.zsh_history
+export HISTSIZE=10000
+export SAVEHIST=10000
+
+# 履歴を追加モードで保存
+setopt APPEND_HISTORY
+# 複数の端末で履歴を共有
+setopt SHARE_HISTORY
+# 重複するコマンドを履歴に保存しない
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+
+# ----------------------------
+# zstyle の設定
+# ----------------------------
+zstyle ':completion:*:default' menu select=1
+zstyle ':completion:*:default' list-colors "${(s.:.)LS_COLORS}"
+
+# 指定したディレクトリをエクスプローラーで開く
+open() {
+  # パス指定がなければカレントディレクトリを開く
+  if [ $# != 1 ]; then
+    explorer.exe .
+  else
+    if [ -e "$1" ]; then
+      cmd.exe /c start "$(wslpath -w "$1")" 2>/dev/null
+    else
+      echo "open: $1 : No such file or directory"
+    fi
+  fi
+}
+
+# AWS CLI のプロフィールを切り替える (`fzf` コマンドを利用)
+awsp() {
+  local profile
+  profile=$(
+    aws configure list-profiles | sed '/^default$/d' | sort -n |
+      sed -e "1iCURRENT PROFILE=${AWS_PROFILE:-N/A}" -e '$a~N/A' |
+      fzf --reverse --preview-window=down --header-lines=1 \
+        --preview '[[ {} =~ ^~ ]] || aws configure list --profile {}'
+  )
+  export AWS_PROFILE=${profile##\~*}
+  [[ -n "$AWS_PROFILE" ]] || unset AWS_PROFILE
+  return 0
+}
+
+# ^g で ghq で管理しているリポジトリ一覧から選択して cd する
+ghq-fzf() {
+  local src root
+  root=$(ghq root)
+  src=$(ghq list | fzf --preview "bat --color=always --style=header,grid --line-range :80 $(ghq root)/{}/README.*")
+  if [ -n "$src" ]; then
+    BUFFER="cd ${(q)root}/${(q)src}"
+    zle accept-line
+  fi
+  zle -R -c
+}
+zle -N ghq-fzf
+bindkey '^g' ghq-fzf
+
+# ----------------------
+# キーバインド設定
+# ----------------------
+
+# カーソルを行頭に移動
+## ctrl + a
+bindkey "^A" beginning-of-line
+## home
+bindkey "^[[H" beginning-of-line
+
+# カーソルを行末に移動
+## ctrl + e
+bindkey "^E" end-of-line
+## end
+bindkey "^[[F" end-of-line
+
+# カーソル直後の文字を削除
+## del
+bindkey "^[[3~" delete-char
+
+### Added by Zinit's installer
+if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
+    print -P "%F{33} %F{220}Installing %F{33}ZDHARMA-CONTINUUM%F{220} Initiative Plugin Manager (%F{33}zdharma-continuum/zinit%F{220})…%f"
+    command mkdir -p "$HOME/.local/share/zinit" && command chmod g-rwX "$HOME/.local/share/zinit"
+    command git clone https://github.com/zdharma-continuum/zinit "$HOME/.local/share/zinit/zinit.git" && \
+        print -P "%F{33} %F{34}Installation successful.%f%b" || \
+        print -P "%F{160} The clone has failed.%f%b"
+fi
+
+source "$HOME/.local/share/zinit/zinit.git/zinit.zsh"
+autoload -Uz _zinit
+(( ${+_comps} )) && _comps[zinit]=_zinit
+
+### End of Zinit's installer chunk
+
+zinit light zsh-users/zsh-completions
+zinit light zsh-users/zsh-autosuggestions
+zinit light olets/zsh-abbr
+
+# ----------------------------
+# 補完システムの初期化
+# ----------------------------
+autoload -Uz compinit
+compinit
+
+# AWS CLI の補完 (bashcompinit経由)
+autoload -Uz bashcompinit
+bashcompinit
+command -v aws_completer >/dev/null 2>&1 && complete -C "$(command -v aws_completer)" aws
+
+command -v gwq >/dev/null 2>&1 && source <(gwq completion zsh)
+
+# zsh-syntax-highlighting は他のウィジェット定義より後に読み込む
+zinit light zsh-users/zsh-syntax-highlighting
+
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"

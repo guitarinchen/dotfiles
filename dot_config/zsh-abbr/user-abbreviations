@@ -1,0 +1,61 @@
+# git
+abbr g=git
+abbr "git cp"="git cherry-pick"
+abbr "git a"="git add"
+abbr "git i"="git init"
+abbr "git cl"="git clone"
+abbr "git d"="git diff"
+abbr "git ci"="git commit"
+abbr "git ciane"="git commit --amend --no-edit"
+abbr "git co"="git checkout"
+abbr "git b"="git branch"
+abbr "git sw"="git switch"
+abbr "git s"="git status"
+abbr "git r"="git reset"
+abbr "git rb"="git rebase"
+abbr "git rba"="git rebase --abort"
+abbr "git rbc"="git rebase --continue"
+abbr "git rbi"="git rebase -i"
+abbr "git l"="git log"
+abbr "git lo"="git log --oneline"
+abbr "git lp"="git log -p"
+abbr "git graph"="git log --graph --oneline --all --decorate"
+abbr "git f"="git fetch"
+abbr "git fa"="git fetch --all"
+abbr "git fl"="git flow"
+abbr "git flow i"="git flow init"
+abbr "git flow r"="git flow release"
+abbr "git t"="git tag"
+abbr "git rmt"="git remote"
+abbr "git p"="git push"
+abbr "git pf"="git push -f"
+abbr "git pu"="git push -u"
+abbr "git pl"="git pull"
+abbr "git wt"="git worktree"
+abbr "git worktree a"="git worktree add"
+abbr "git worktree l"="git worktree list"
+abbr "git worktree m"="git worktree move"
+
+# docker
+abbr d=docker
+abbr "docker b"="docker build"
+abbr "docker c"="docker compose"
+abbr "docker e"="docker exec"
+abbr "docker i"="docker image"
+abbr "docker r"="docker run"
+abbr dc="docker compose"
+abbr "docker compose b"="docker compose build"
+abbr "docker compose e"="docker compose exec"
+abbr "docker compose u"="docker compose up"
+abbr "docker compose d"="docker compose down"
+abbr "docker compose w"="docker compose watch"
+
+abbr e=eza
+abbr ll="eza -l --icons --git"
+abbr "eza i"="eza --icons --git"
+
+abbr s=sudo
+abbr c=clear
+abbr p=pwd
+abbr b=brew
+abbr clip="iconv -f UTF-8 -t CP932 | /mnt/c/Windows/System32/clip.exe"

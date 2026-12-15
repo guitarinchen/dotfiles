@@ -1,0 +1,13 @@
+typeset -U path PATH
+
+[[ -n "$EDITOR" ]]  || export EDITOR='vim'
+[[ -n "$VISUAL" ]]  || export VISUAL='vim'
+[[ -n "$LANG" ]]    || export LANG='C.UTF-8'
+[[ -n "$LESS" ]]    || export LESS='-g -i -M -R -S -w -X -z-4'
+
+[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
+export PATH="$PATH:/snap/bin"
+
+for dir in "${HOME}/bin" "${HOME}/.local/bin"; do
+  [[ -d "$dir" ]] && path+=("$dir")
+done
