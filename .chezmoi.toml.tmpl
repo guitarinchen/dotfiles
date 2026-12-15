@@ -1,0 +1,10 @@
+{{- /* 端末ごとの GPG 署名鍵 ID。空なら署名を無効にする */ -}}
+{{- $gpgSigningKey := "" -}}
+{{- if stdinIsATTY -}}
+{{-   $gpgSigningKey = promptStringOnce . "gpgSigningKey" "Git 署名用 GPG 鍵 ID (空なら署名しない)" -}}
+{{- else -}}
+{{-   $gpgSigningKey = get (get . "data" | default dict) "gpgSigningKey" | default "" -}}
+{{- end -}}
+
+[data]
+    gpgSigningKey = {{ $gpgSigningKey | quote }}

@@ -1,0 +1,17 @@
+[worktree]
+basedir = "~/worktrees"
+auto_mkdir = true
+
+[finder]
+preview = true
+
+[naming]
+template = "{{.Repository}}/{{.Branch}}"
+
+[ui]
+icons = true
+tilde_home = true
+
+[cd]
+launch_shell = false
+auto_cd_on_add = true

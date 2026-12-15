@@ -1,0 +1,41 @@
+[user]
+    name = guitarinchen
+    email = 177038380+guitarinchen@users.noreply.github.com
+{{- if .gpgSigningKey }}
+    signingkey = {{ .gpgSigningKey }}
+[commit]
+    gpgsign = true
+[tag]
+    gpgSign = true
+{{- end }}
+[core]
+    editor = vim
+    pager = delta
+[color]
+    ui = true
+[init]
+    defaultBranch = main
+[pull]
+    rebase = true
+[rebase]
+    autostash = true
+    autosquash = true
+[interactive]
+    diffFilter = delta --color-only
+[delta]
+    navigate = true
+    line-numbers = true
+[sequence]
+    editor = interactive-rebase-tool
+[credential]
+    helper = libsecret
+[credential "https://github.com"]
+    # github.com は gh の認証情報を使う (`gh auth login` が必要)
+    # 空の helper は上位設定の helper をリセットする
+    helper =
+    helper = !gh auth git-credential
+[hook "betterleaks"]
+    event = pre-commit
+    # ステージ済みの追加行だけを stdin 経由で検査する (betterleaks 2.x には --staged が無い)
+    # --redact で検出した認証情報を伏せる。-v は 2.x では外部 API への検証になるため付けない
+    command = git diff --cached --no-color -U0 --diff-filter=ACMR | grep -E '^[+]' | grep -vE '^[+]{3} (b/|/dev/null)' | betterleaks stdin --redact --no-banner
