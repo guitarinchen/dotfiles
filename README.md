@@ -9,6 +9,27 @@
 ```
 
 `mise` と `chezmoi` をインストールし、`chezmoi init --apply` を実行します。
+完了後、zsh が使える環境ならそのターミナルで zsh に切り替わります (`exit` で元のシェルに戻ります)。
+
+## Docker での動作確認
+
+`install.sh` の動作は、Ubuntu のコンテナで確認できます。
+
+```bash
+make build   # イメージをビルドする
+make run     # コンテナを起動する
+```
+
+Ubuntu のバージョンは `UBUNTU_VERSION` で変更できます (既定は `26.04`)。
+イメージはバージョンごとに別のタグ (`dotfiles-test:<バージョン>`) で作られます。
+
+```bash
+make build UBUNTU_VERSION=24.04
+make run UBUNTU_VERSION=24.04
+```
+
+コンテナ内で `./install.sh <owner | owner/repo | repository-url>` を実行します。
+コンテナは `--rm` で起動するため、終了すると破棄されます。
 
 ## Git のコミット署名 (GPG)
 
